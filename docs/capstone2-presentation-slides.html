@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Digital Printing Order and Costing System — Capstone 2 Presentation</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  .slide { width: 13.333in; height: 7.5in; page-break-after: always; position: relative; overflow: hidden; padding: 0.42in 0.55in 0.38in; background: #f8fafc; color: #0f172a; }
+  .slide.dark { background: linear-gradient(135deg,#0f172a 0%,#1e3a8a 65%,#2563eb 100%); color: white; }
+  .slide.blue { background: linear-gradient(135deg,#eff6ff 0%,#f8fafc 65%,#e0f2fe 100%); }
+  h1 { margin: 0 0 0.18in; font-size: 34px; line-height: 1.08; letter-spacing: -0.4px; color: #0f172a; }
+  h2 { margin: 0 0 0.14in; font-size: 25px; line-height: 1.15; color: #1e3a8a; }
+  h3 { margin: 0 0 8px; font-size: 16px; color: #1e40af; }
+  p { margin: 0 0 9px; font-size: 15px; line-height: 1.38; }
+  ul { margin: 6px 0 0 19px; padding: 0; }
+  li { margin: 5px 0; font-size: 14px; line-height: 1.3; }
+  .dark h1, .dark h2, .dark h3, .dark p { color: white; }
+  .subtitle { font-size: 20px; color: #dbeafe; max-width: 850px; line-height: 1.35; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: 12px; color: #2563eb; margin-bottom: 9px; }
+  .dark .eyebrow { color: #93c5fd; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .card { background: white; border: 1px solid #dbe4ef; border-radius: 15px; padding: 15px 17px; box-shadow: 0 8px 22px rgba(15,23,42,.07); }
+  .card.bluecard { background: #eff6ff; border-color: #bfdbfe; }
+  .card.greencard { background: #ecfdf5; border-color: #bbf7d0; }
+  .card.orangecard { background: #fff7ed; border-color: #fed7aa; }
+  .card.redcard { background: #fef2f2; border-color: #fecaca; }
+  .metric { text-align: center; padding: 13px 8px; }
+  .metric .num { display: block; font-size: 24px; font-weight: 800; color: #1e40af; margin-bottom: 4px; }
+  .metric .label { font-size: 12px; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+  .chip { display: inline-block; padding: 7px 12px; margin: 4px 5px 0 0; border-radius: 999px; background: #dbeafe; color: #1e40af; font-weight: 750; font-size: 13px; }
+  .dark .chip { background: rgba(255,255,255,.14); color: white; border: 1px solid rgba(255,255,255,.22); }
+  .footer { position: absolute; bottom: 0.18in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; color: #64748b; font-size: 10px; }
+  .dark .footer { color: rgba(255,255,255,.65); }
+  .big-number { font-size: 44px; font-weight: 900; color: #2563eb; line-height: 1; }
+  .tier-wrap { display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr; align-items: center; margin-top: 22px; }
+  .tier { min-height: 235px; border-radius: 20px; padding: 22px; color: white; box-shadow: 0 10px 24px rgba(15,23,42,.16); }
+  .tier h3 { color: white; font-size: 21px; }
+  .tier li { font-size: 15px; margin: 10px 0; }
+  .tier1 { background: linear-gradient(160deg,#2563eb,#1d4ed8); }
+  .tier2 { background: linear-gradient(160deg,#7c3aed,#5b21b6); }
+  .tier3 { background: linear-gradient(160deg,#059669,#047857); }
+  .arrow { font-size: 44px; color: #2563eb; text-align: center; font-weight: 900; }
+  pre { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 14px; padding: 17px 19px; font-size: 15px; line-height: 1.45; font-family: "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .small { font-size: 12px; color: #64748b; }
+  .formula { font-family: "SF Mono", Menlo, Consolas, monospace; background: #eff6ff; border-left: 5px solid #2563eb; padding: 11px 14px; border-radius: 9px; font-size: 14px; margin: 8px 0; }
+  .mock-browser { border: 1px solid #cbd5e1; border-radius: 17px; overflow: hidden; background: white; box-shadow: 0 8px 22px rgba(15,23,42,.08); }
+  .browser-bar { height: 34px; background: #e2e8f0; display: flex; align-items: center; padding: 0 13px; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .browser-body { padding: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .field { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; color: #64748b; font-size: 12px; background: #f8fafc; }
+  .button { background: #2563eb; color: white; border-radius: 8px; padding: 9px 12px; text-align: center; font-weight: 800; font-size: 13px; }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  .svg-wrap { background: white; border: 1px solid #dbe4ef; border-radius: 15px; padding: 5px; box-shadow: 0 8px 22px rgba(15,23,42,.06); }
+  .two-col-55 { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; align-items: start; }
+  .checklist li { list-style: none; position: relative; padding-left: 22px; }
+  .checklist li:before { content: "✓"; position: absolute; left: 0; color: #059669; font-weight: 900; }
+  .xlist li { list-style: none; position: relative; padding-left: 22px; }
+  .xlist li:before { content: "!"; position: absolute; left: 2px; color: #d97706; font-weight: 900; }
+  .quote { border-left: 5px solid #2563eb; padding: 8px 0 8px 18px; font-size: 20px; line-height: 1.4; color: #1e3a8a; font-weight: 700; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark" id="slide1">
+  <div class="eyebrow">Group 3 • Capstone Project 2</div>
+  <h1 style="font-size:48px; max-width:900px;">Digital Printing Order and Costing System</h1>
+  <p class="subtitle">A database-driven ordering, costing, payment tracking, and reporting system for a small digital printing shop.</p>
+  <div style="margin-top:28px;">
+    <span class="chip">Java Console App</span>
+    <span class="chip">Responsive Web App</span>
+    <span class="chip">3-Tier Architecture</span>
+    <span class="chip">MySQL / SQLite</span>
+    <span class="chip">Validation & Reports</span>
+  </div>
+  <div style="position:absolute; right:70px; bottom:86px; width:270px; height:150px; border-radius:24px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24); padding:22px;">
+    <div style="font-size:14px; opacity:.78;">Sample report</div>
+    <div style="font-size:32px; font-weight:900; margin-top:8px;">PHP 4,400.00</div>
+    <div style="font-size:14px; opacity:.82;">total sales • 3 orders</div>
+  </div>
+  <div class="footer"><span>Digital Printing Order and Costing System</span><span>1</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide blue" id="slide2">
+  <div class="eyebrow">Overview</div>
+  <h1>Why the system was built</h1>
+  <div class="grid3" style="margin-top:22px;">
+    <div class="card redcard">
+      <h3>Problem</h3>
+      <ul>
+        <li>Manual price computation is error-prone.</li>
+        <li>Balances can be forgotten or computed incorrectly.</li>
+        <li>Order status and payment history become difficult to track.</li>
+      </ul>
+    </div>
+    <div class="card bluecard">
+      <h3>Solution</h3>
+      <ul>
+        <li>Automatic unit price, cost, total, and balance computation.</li>
+        <li>Organized customer, service, order, and payment records.</li>
+        <li>Owner reports for sales, cost, balance, and estimated profit.</li>
+      </ul>
+    </div>
+    <div class="card greencard">
+      <h3>Objective</h3>
+      <ul>
+        <li>Apply Java, JDBC, SQL, validation, and layered architecture.</li>
+        <li>Demonstrate the same business process in console and web forms.</li>
+        <li>Protect important business rules.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">“The system helps the shop avoid manual computation mistakes and keeps transactions organized from order creation to payment and claiming.”</div>
+  <div class="footer"><span>System purpose</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="slide3">
+  <div class="eyebrow">Architecture</div>
+  <h1>Three-tier architecture</h1>
+  <p>Each layer has one clear responsibility. This makes the program easier to explain, debug, and divide among group members.</p>
+  <div class="tier-wrap">
+    <div class="tier tier1">
+      <h3>1. Presentation Tier</h3>
+      <ul>
+        <li>Console menus and input</li>
+        <li>Web forms and pages</li>
+        <li>Displays validation feedback</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="tier tier2">
+      <h3>2. Business Logic Tier</h3>
+      <ul>
+        <li>Validation rules</li>
+        <li>Price, cost, balance computation</li>
+        <li>Role and status restrictions</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="tier tier3">
+      <h3>3. Data Tier</h3>
+      <ul>
+        <li>Repositories and SQL queries</li>
+        <li>MySQL for Java console</li>
+        <li>SQLite for web demo</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:17px;">
+    <span class="chip">Java 17 + JDBC + Maven</span>
+    <span class="chip">PHP 8 + PDO</span>
+    <span class="chip">HTML • CSS • JavaScript • Bootstrap</span>
+  </div>
+  <div class="footer"><span>Program design</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide blue" id="slide4">
+  <div class="eyebrow">Database design</div>
+  <h1>Entity Relationship Diagram</h1>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 1160 500" width="100%" height="480">
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0,10 4,0 8" fill="#2563eb"/></marker>
+      </defs>
+      <!-- relationship lines -->
+      <line x1="220" y1="130" x2="450" y2="205" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+      <line x1="220" y1="385" x2="450" y2="285" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+      <line x1="930" y1="105" x2="710" y2="205" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+      <line x1="930" y1="275" x2="710" y2="255" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+      <line x1="580" y1="340" x2="580" y2="405" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+      <line x1="1025" y1="145" x2="1025" y2="220" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+      <line x1="220" y1="430" x2="450" y2="440" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+
+      <!-- customers -->
+      <rect x="40" y="55" width="180" height="110" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="130" y="80" text-anchor="middle" font-size="18" font-weight="800" fill="#1e40af">CUSTOMERS</text>
+      <text x="58" y="106" font-size="13" fill="#0f172a">id PK</text>
+      <text x="58" y="126" font-size="13" fill="#0f172a">name</text>
+      <text x="58" y="146" font-size="13" fill="#0f172a">contact_number</text>
+
+      <!-- users -->
+      <rect x="40" y="330" width="180" height="125" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="130" y="356" text-anchor="middle" font-size="18" font-weight="800" fill="#5b21b6">USERS</text>
+      <text x="58" y="382" font-size="13" fill="#0f172a">id PK</text>
+      <text x="58" y="402" font-size="13" fill="#0f172a">username • email</text>
+      <text x="58" y="422" font-size="13" fill="#0f172a">password hash • role</text>
+
+      <!-- services -->
+      <rect x="930" y="45" width="200" height="100" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="1030" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">SERVICES</text>
+      <text x="948" y="96" font-size="13" fill="#0f172a">id PK • name</text>
+      <text x="948" y="116" font-size="13" fill="#0f172a">base_price • base_cost</text>
+
+      <!-- options -->
+      <rect x="930" y="220" width="200" height="130" rx="13" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+      <text x="1030" y="246" text-anchor="middle" font-size="17" font-weight="800" fill="#b45309">SERVICE_OPTIONS</text>
+      <text x="948" y="272" font-size="13" fill="#0f172a">id PK • service_id FK</text>
+      <text x="948" y="292" font-size="13" fill="#0f172a">SIZE / MATERIAL / PRINT_TYPE</text>
+      <text x="948" y="312" font-size="13" fill="#0f172a">add_price • add_cost</text>
+
+      <!-- orders -->
+      <rect x="450" y="145" width="260" height="195" rx="15" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="580" y="174" text-anchor="middle" font-size="20" font-weight="900" fill="#0f172a">ORDERS</text>
+      <text x="470" y="202" font-size="13" fill="#0f172a">id PK</text>
+      <text x="470" y="222" font-size="13" fill="#0f172a">customer_id FK • user_id FK</text>
+      <text x="470" y="242" font-size="13" fill="#0f172a">service_id FK</text>
+      <text x="470" y="262" font-size="13" fill="#0f172a">size/material/print option FKs</text>
+      <text x="470" y="282" font-size="13" fill="#0f172a">quantity • unit_price • unit_cost</text>
+      <text x="470" y="302" font-size="13" fill="#0f172a">total_amount • status</text>
+
+      <!-- payments -->
+      <rect x="450" y="405" width="260" height="75" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="580" y="431" text-anchor="middle" font-size="18" font-weight="800" fill="#b91c1c">PAYMENTS</text>
+      <text x="470" y="456" font-size="13" fill="#0f172a">id PK • order_id FK • user_id FK • amount</text>
+
+      <!-- labels -->
+      <text x="292" y="150" font-size="12" fill="#2563eb">places</text>
+      <text x="292" y="360" font-size="12" fill="#2563eb">encodes</text>
+      <text x="790" y="145" font-size="12" fill="#2563eb">uses</text>
+      <text x="780" y="285" font-size="12" fill="#2563eb">selects options</text>
+      <text x="600" y="380" font-size="12" fill="#2563eb">paid through</text>
+    </svg>
+  </div>
+  <div class="footer"><span>Normalized schema</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="slide5">
+  <div class="eyebrow">System actors</div>
+  <h1>Use-case diagram</h1>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 1160 490" width="100%" height="470">
+      <!-- actors -->
+      <circle cx="85" cy="105" r="23" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <line x1="85" y1="128" x2="85" y2="190" stroke="#2563eb" stroke-width="3"/>
+      <line x1="50" y1="150" x2="120" y2="150" stroke="#2563eb" stroke-width="3"/>
+      <line x1="85" y1="190" x2="55" y2="235" stroke="#2563eb" stroke-width="3"/>
+      <line x1="85" y1="190" x2="115" y2="235" stroke="#2563eb" stroke-width="3"/>
+      <text x="85" y="263" text-anchor="middle" font-size="18" font-weight="800" fill="#1e40af">Staff</text>
+
+      <circle cx="1080" cy="105" r="23" fill="#dcfce7" stroke="#059669" stroke-width="2"/>
+      <line x1="1080" y1="128" x2="1080" y2="190" stroke="#059669" stroke-width="3"/>
+      <line x1="1045" y1="150" x2="1115" y2="150" stroke="#059669" stroke-width="3"/>
+      <line x1="1080" y1="190" x2="1050" y2="235" stroke="#059669" stroke-width="3"/>
+      <line x1="1080" y1="190" x2="1110" y2="235" stroke="#059669" stroke-width="3"/>
+      <text x="1080" y="263" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">Owner / Admin</text>
+
+      <!-- boundary -->
+      <rect x="220" y="35" width="710" height="420" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="575" y="63" text-anchor="middle" font-size="17" font-weight="800" fill="#334155">Digital Printing Order and Costing System</text>
+
+      <!-- use cases left -->
+      <ellipse cx="385" cy="110" rx="125" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="385" y="115" text-anchor="middle" font-size="14" fill="#0f172a">Register / login</text>
+      <ellipse cx="385" cy="178" rx="125" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="385" y="183" text-anchor="middle" font-size="14" fill="#0f172a">Manage customers</text>
+      <ellipse cx="385" cy="246" rx="125" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="385" y="251" text-anchor="middle" font-size="14" fill="#0f172a">Create / track orders</text>
+      <ellipse cx="385" cy="314" rx="125" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="385" y="319" text-anchor="middle" font-size="14" fill="#0f172a">Record payments</text>
+      <ellipse cx="385" cy="382" rx="125" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="385" y="387" text-anchor="middle" font-size="14" fill="#0f172a">View payment history</text>
+
+      <!-- use cases right -->
+      <ellipse cx="750" cy="110" rx="135" ry="28" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="750" y="115" text-anchor="middle" font-size="14" fill="#0f172a">Manage services/options</text>
+      <ellipse cx="750" cy="178" rx="135" ry="28" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="750" y="183" text-anchor="middle" font-size="14" fill="#0f172a">Manage user accounts</text>
+      <ellipse cx="750" cy="246" rx="135" ry="28" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="750" y="251" text-anchor="middle" font-size="14" fill="#0f172a">Correct/delete payments</text>
+      <ellipse cx="750" cy="314" rx="135" ry="28" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="750" y="319" text-anchor="middle" font-size="14" fill="#0f172a">Archive / restore records</text>
+      <ellipse cx="750" cy="382" rx="135" ry="28" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="750" y="387" text-anchor="middle" font-size="14" fill="#0f172a">View sales/profit report</text>
+
+      <!-- actor lines -->
+      <line x1="120" y1="150" x2="265" y2="150" stroke="#2563eb" stroke-width="2"/>
+      <line x1="120" y1="170" x2="265" y2="250" stroke="#2563eb" stroke-width="2"/>
+      <line x1="120" y1="190" x2="265" y2="315" stroke="#2563eb" stroke-width="2"/>
+      <line x1="1045" y1="150" x2="880" y2="150" stroke="#059669" stroke-width="2"/>
+      <line x1="1045" y1="170" x2="880" y2="250" stroke="#059669" stroke-width="2"/>
+      <line x1="1045" y1="190" x2="880" y2="380" stroke="#059669" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="footer"><span>Staff and owner/admin responsibilities</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide blue" id="slide6">
+  <div class="eyebrow">Costing logic</div>
+  <h1>Automatic computation and business rules</h1>
+  <div class="two-col-55">
+    <div>
+      <div class="card bluecard">
+        <h3>Computation formula</h3>
+        <div class="formula">unit price = base price + size + material + print type</div>
+        <div class="formula">total amount = unit price × quantity</div>
+        <div class="formula">balance = total amount − sum of payments</div>
+        <div class="formula">estimated profit = total sales − estimated cost</div>
+      </div>
+      <div class="card greencard" style="margin-top:14px;">
+        <h3>Example: 10 T-Shirts</h3>
+        <p>Base price PHP 150.00 + DTF addition PHP 50.00 = <strong>PHP 200.00 per shirt</strong></p>
+        <p>10 × PHP 200.00 = <strong>PHP 2,000.00 total</strong></p>
+      </div>
+    </div>
+    <div class="card orangecard">
+      <h3>Protected rules</h3>
+      <ul class="checklist">
+        <li>Options must belong to the selected service.</li>
+        <li>Payment must be greater than zero.</li>
+        <li>Overpayment is rejected.</li>
+        <li>Unpaid orders cannot be claimed.</li>
+        <li>Claimed orders lock status and payments.</li>
+        <li>Balance is computed, not stored separately.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Business logic tier</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="slide7">
+  <div class="eyebrow">Implementation 1</div>
+  <h1>Java console application</h1>
+  <div class="grid2" style="margin-top:16px;">
+    <div class="card bluecard">
+      <h3>Technology</h3>
+      <ul>
+        <li>Java 17, JDBC, Maven</li>
+        <li>MySQL/MariaDB through XAMPP</li>
+        <li>BCrypt password hashing</li>
+        <li>Console/terminal interface</li>
+      </ul>
+      <h3 style="margin-top:14px;">Demo accounts</h3>
+      <p><strong>owner / admin123</strong> — Admin</p>
+      <p><strong>staff01 / staff123</strong> — Staff</p>
+    </div>
+    <div class="card greencard">
+      <h3>Main features</h3>
+      <ul class="checklist">
+        <li>Login and staff registration</li>
+        <li>Customer management</li>
+        <li>Service and option management</li>
+        <li>Order creation and status tracking</li>
+        <li>Payment recording and history</li>
+        <li>Admin sales and profit report</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <h3>Console flow</h3>
+    <p><strong>Startup:</strong> Login / Register Staff / Exit → <strong>Admin or Staff Dashboard</strong> → Customers, Services, Orders, Payments, Reports</p>
+  </div>
+  <div class="footer"><span>Main capstone deliverable</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide blue" id="slide8">
+  <div class="eyebrow">Verified sample run</div>
+  <h1>Java console program output</h1>
+  <div class="two-col-55">
+    <div>
+<pre>==============================================
+LOGIN
+==============================================
+Username: owner
+Password: ********
+Welcome, owner (ADMIN).
+
+==============================================
+SALES AND PROFIT REPORT
+==============================================
+Total Orders       : 3
+Total Sales        : PHP 4400.00
+Payments Collected : PHP 3100.00
+Unpaid Balance     : PHP 1300.00
+Estimated Cost     : PHP 2680.00
+Estimated Profit   : PHP 1720.00</pre>
+    </div>
+    <div>
+      <div class="card greencard">
+        <h3>What this demonstrates</h3>
+        <ul class="checklist">
+          <li>Successful owner authentication</li>
+          <li>Admin-only report access</li>
+          <li>Correct sales and collection totals</li>
+          <li>Computed unpaid balance</li>
+          <li>Estimated cost and profit</li>
+        </ul>
+      </div>
+      <div class="card bluecard" style="margin-top:14px;">
+        <h3>Sample data</h3>
+        <p>3 orders: T-Shirt, Mug, and Sticker transactions with different payment states.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Captured read-only owner report</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="slide9">
+  <div class="eyebrow">Implementation 2</div>
+  <h1>Responsive web application</h1>
+  <div class="grid2" style="align-items:start;">
+    <div>
+      <div class="card bluecard">
+        <h3>Technology</h3>
+        <ul>
+          <li>HTML5, CSS3, JavaScript, Bootstrap 5</li>
+          <li>PHP 8 with PDO prepared statements</li>
+          <li>SQLite SQL database in one local file</li>
+          <li>PHP built-in server with one-click launcher</li>
+        </ul>
+      </div>
+      <div class="card greencard" style="margin-top:14px;">
+        <h3>Main features</h3>
+        <ul class="checklist">
+          <li>Responsive public order form</li>
+          <li>Browser and server-side validation</li>
+          <li>Login and simulated email verification</li>
+          <li>Orders, payments, services, users, reports</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mock-browser">
+      <div class="browser-bar"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#22c55e"></span><span style="font-size:11px;color:#64748b;margin-left:6px;">127.0.0.1:8088/order.php</span></div>
+      <div class="browser-body">
+        <h3>Create printing order</h3>
+        <div class="form-row"><div class="field">Customer name</div><div class="field">Contact number</div></div>
+        <div class="form-row"><div class="field">Service: T-Shirt</div><div class="field">Size: Large</div></div>
+        <div class="form-row"><div class="field">Material: Cotton</div><div class="field">Print type: DTF</div></div>
+        <div class="form-row"><div class="field">Quantity: 10</div><div class="field">Down payment: 1000</div></div>
+        <div class="field" style="background:#eff6ff;color:#1e40af;font-weight:800;">Estimated total: PHP 2,000.00</div>
+        <div class="button" style="margin-top:10px;">Submit order</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Extra-mile browser version</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide blue" id="slide10">
+  <div class="eyebrow">Verified web run</div>
+  <h1>Web application report and validation</h1>
+  <div class="grid4" style="margin:14px 0 16px;">
+    <div class="card metric"><span class="num">3</span><span class="label">Orders</span></div>
+    <div class="card metric"><span class="num">PHP 4,400</span><span class="label">Sales</span></div>
+    <div class="card metric"><span class="num">PHP 3,100</span><span class="label">Collected</span></div>
+    <div class="card metric"><span class="num">PHP 1,300</span><span class="label">Balance</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card bluecard">
+      <h3>Form validation</h3>
+      <ul class="checklist">
+        <li>Customer name and contact format</li>
+        <li>Service and matching options</li>
+        <li>Quantity limits</li>
+        <li>Down payment not over total</li>
+      </ul>
+    </div>
+    <div class="card greencard">
+      <h3>Registration verification</h3>
+      <ul class="checklist">
+        <li>Six-digit verification code</li>
+        <li>Code stored as a hash</li>
+        <li>10-minute expiration</li>
+        <li>Incorrect attempts are limited</li>
+        <li>Local demo outbox only</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Browser-based demonstration</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="slide11">
+  <div class="eyebrow">Data protection</div>
+  <h1>Validation, security, and integrity</h1>
+  <div class="grid3" style="margin-top:18px;">
+    <div class="card bluecard">
+      <h3>Accounts</h3>
+      <ul class="checklist">
+        <li>BCrypt/password hashing</li>
+        <li>Role-based access</li>
+        <li>Duplicate username/email rejection</li>
+        <li>Last active admin protection</li>
+      </ul>
+    </div>
+    <div class="card greencard">
+      <h3>Database</h3>
+      <ul class="checklist">
+        <li>Prepared SQL statements</li>
+        <li>Foreign key relationships</li>
+        <li>Decimal money values</li>
+        <li>Transactional order creation</li>
+      </ul>
+    </div>
+    <div class="card orangecard">
+      <h3>Web security</h3>
+      <ul class="checklist">
+        <li>CSRF tokens</li>
+        <li>Output escaping</li>
+        <li>Server-side recalculation</li>
+        <li>Verification-code hashing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card redcard" style="margin-top:18px;">
+    <h3>Important business protection</h3>
+    <p>Orders cannot be marked as <strong>CLAIMED</strong> while they still have a remaining balance. Payments for claimed orders are locked.</p>
+  </div>
+  <div class="footer"><span>Validation and safety rules</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide blue" id="slide12">
+  <div class="eyebrow">Boundaries</div>
+  <h1>Scope and limitations</h1>
+  <div class="grid2" style="margin-top:16px;">
+    <div class="card greencard">
+      <h3>Current scope</h3>
+      <ul class="checklist">
+        <li>Customer records</li>
+        <li>Service/price/cost catalog</li>
+        <li>Order creation and tracking</li>
+        <li>Payment recording and history</li>
+        <li>Staff/admin account roles</li>
+        <li>Sales and profit reports</li>
+        <li>Responsive web demonstration</li>
+      </ul>
+    </div>
+    <div class="card redcard">
+      <h3>Current limitations</h3>
+      <ul class="xlist">
+        <li>No GUI windows in the Java version</li>
+        <li>No receipt or invoice printing</li>
+        <li>No inventory or supplier management</li>
+        <li>Profit does not include rent, salary, electricity, or tax</li>
+        <li>Java and web databases are separate</li>
+        <li>Web email verification is simulated locally</li>
+        <li>Not configured for public internet deployment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>What the system does and does not cover</span><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide dark" id="slide13">
+  <div class="eyebrow">Conclusion</div>
+  <h1>Summary and future improvements</h1>
+  <div class="grid2" style="margin-top:18px;">
+    <div>
+      <h3>What the project demonstrates</h3>
+      <ul>
+        <li>Database design and normalization</li>
+        <li>Layered application architecture</li>
+        <li>Automatic computation and validation</li>
+        <li>Role-based system access</li>
+        <li>Console and web implementation of the same business process</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Future improvements</h3>
+      <ul>
+        <li>Real SMTP email sending</li>
+        <li>Receipt printing and PDF export</li>
+        <li>Inventory and supplier modules</li>
+        <li>Audit logs and database synchronization</li>
+        <li>Framework-based deployment such as CodeIgniter, Laravel, or Spring Boot</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:32px; padding:20px; border-radius:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);">
+    <div style="font-size:24px; font-weight:900;">Digital Printing Order and Costing System</div>
+    <div style="font-size:16px; opacity:.85; margin-top:6px;">Organized orders. Accurate costing. Safer payments. Useful reports.</div>
+  </div>
+  <div class="footer"><span>Thank you</span><span>13</span></div>
+</section>
+
+</body>
+</html>
