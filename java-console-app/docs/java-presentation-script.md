@@ -3,7 +3,7 @@
 **Project:** Digital Printing Order and Costing System  
 **Scope:** Java console application only  
 **Target length:** approximately 10–12 minutes for 6 presenters  
-**Slide file:** `java-presentation-slides.pdf`
+**Slide files:** editable `java-presentation-slides.pptx`; fixed-layout reference `java-presentation-slides-reference.pdf`
 
 > Tip: Do not read every code line. Point to the important line, explain what it does, then move to the next slide.
 
@@ -16,7 +16,7 @@
 4. Prepare the demo accounts:
    - `owner / admin123` — Admin
    - `staff01 / staff123` — Staff
-5. Keep the presentation PDF open in Preview or a browser.
+5. Open the editable PPTX in PowerPoint/Keynote, or keep the reference PDF open in Preview/browser.
 
 ## Speaking division
 

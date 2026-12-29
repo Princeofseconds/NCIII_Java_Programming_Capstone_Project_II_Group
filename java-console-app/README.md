@@ -1,6 +1,6 @@
 # Digital Printing Order and Costing System — Java Console Version
 
-This is the **Version 2 finished Java console solution** for Group 3 Capstone Project 2. It implements the official group specification using Java, JDBC, MySQL/MariaDB, and a 3-tier architecture.
+This is the **Java Console App** for Group 3 Capstone Project 2 in NCIII JAVA PROGRAMMING. It implements the official group specification using Java, JDBC, MySQL/MariaDB, and a 3-tier architecture.
 
 ## 1. Main purpose
 
@@ -58,7 +58,7 @@ The system uses the normalized group specification:
 - [Editable Java HTML Slide Source](docs/java-presentation-slides.html)
 - [Sample Program Run](docs/sample-program-run.md)
 - [Original Combined Java + Web Script](docs/presentation-reporting-script.md)
-- [Original Combined Java + Web Slides](docs/capstone2-presentation-slides.pdf)
+- [Original Combined Java + Web Slides](docs/java-presentation-slides.pdf)
 
 ### Important computation
 
@@ -391,4 +391,31 @@ CRUD_HARNESS_PASS
 ```
 
 ## 21. Authors
+
+**Lauren Tejada, Miguel Llanes II, Arjay Bermejo, Errol Jay De Paz, Janna Marie Malunes, Jenelyn Mae Malunes**
+Student, Programming (Java) NC III, Joysis Tech Voc Inc.
+GitHub: [@Renren0015](https://github.com/Renren0015) | B526
+GitHub: [@Princeofseconds](https://github.com/Princeofseconds) | B526
+GitHub: [@jhayybermejo](https://github.com/jhayybermejo) | B526
+GitHub: [@supEJz-wq](https://github.com/supEJz-wq) | B526
+GitHub: [@malunesjannamarie-wq](https://github.com/malunesjannamarie-wq) | B526
+GitHub: [@jemaevm](https://github.com/jemaevm) | B526
+
+
+![Lauren Tejada](images/Tejada-Lauren.png)
+![Miguel Llanes II](images/Llanes-Miguel-II.png)
+![Arjay Bermejo](images/Bermejo-Arjay.png)
+![Errol Jay De Paz](images/DePaz-Errol-Jay.png)
+![Janna Marie Malunes](images/Malunes-Janna-Marie.png)
+![Jenelyn Mae Malunes](images/Malunes-Jenelyn-Mae.png)
+
+---
+
+## 22. Acknowledgements
+
+- Course Instructor: Mr. Jareth Ronquillo, Joysis Tech Voc Inc.
+
+![Sir Jareth Ronquillo](images/sir_jareth.jpg)
+
+
 

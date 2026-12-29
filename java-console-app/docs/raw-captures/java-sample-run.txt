@@ -57,3 +57,8 @@ DIGITAL PRINTING ORDER AND COSTING SYSTEM
 [2] Register Staff Account
 [0] Exit
 Choose an option: Thank you for using the system. Goodbye!
+
+
+
+
+
